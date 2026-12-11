@@ -1,6 +1,6 @@
 services:
   portainer:
-    image: portainer/portainer-ce:2.45.3
+    image: portainer/portainer-ce:2.45.4
     command:
       - -H
       - unix:///var/run/docker.sock
@@ -19,7 +19,7 @@ services:
     restart: always
 
   grafana:
-    image: grafana/grafana:13.3.0
+    image: grafana/grafana:13.3.2
     expose:
       - "3000"
     depends_on:
@@ -46,7 +46,7 @@ services:
     restart: always
 
   prometheus:
-    image: prom/prometheus:v3.15.1
+    image: prom/prometheus:v3.16.0
     expose:
       - "9090"
     command:
@@ -62,7 +62,7 @@ services:
     restart: always
 
   node-exporter:
-    image: prom/node-exporter:v1.12.1
+    image: prom/node-exporter:v1.13.1
     command:
       - --path.rootfs=/host
       - --collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run|var/lib/docker/.+)($$|/)
@@ -74,7 +74,7 @@ services:
     restart: always
 
   cadvisor:
-    image: ghcr.io/google/cadvisor:v0.60.6
+    image: ghcr.io/google/cadvisor:v0.61.1
     command:
       - --docker_only=true
       - --housekeeping_interval=30s
@@ -96,7 +96,7 @@ services:
     restart: always
 
   loki:
-    image: grafana/loki:3.7.9
+    image: grafana/loki:3.7.11
     expose:
       - "3100"
     command:
@@ -108,7 +108,7 @@ services:
     restart: always
 
   alloy:
-    image: grafana/alloy:v1.21.3
+    image: grafana/alloy:v1.22.0
     expose:
       - "12345"
     command:
