@@ -1,6 +1,6 @@
 services:
   portainer:
-    image: portainer/portainer-ce:2.45.4
+    image: portainer/portainer-ce:2.45.6
     command:
       - -H
       - unix:///var/run/docker.sock
@@ -19,7 +19,7 @@ services:
     restart: always
 
   grafana:
-    image: grafana/grafana:13.3.2
+    image: grafana/grafana:13.4.0
     expose:
       - "3000"
     depends_on:
@@ -46,7 +46,7 @@ services:
     restart: always
 
   prometheus:
-    image: prom/prometheus:v3.16.0
+    image: prom/prometheus:v3.17.0
     expose:
       - "9090"
     command:
@@ -108,7 +108,7 @@ services:
     restart: always
 
   alloy:
-    image: grafana/alloy:v1.22.0
+    image: grafana/alloy:v1.23.0
     expose:
       - "12345"
     command:
