@@ -19,7 +19,7 @@ services:
     restart: always
 
   grafana:
-    image: grafana/grafana:13.4.0
+    image: grafana/grafana:13.4.1
     expose:
       - "3000"
     depends_on:
@@ -74,7 +74,7 @@ services:
     restart: always
 
   cadvisor:
-    image: ghcr.io/google/cadvisor:v0.61.1
+    image: ghcr.io/google/cadvisor:v0.62.0
     command:
       - --docker_only=true
       - --housekeeping_interval=30s
